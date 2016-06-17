@@ -1,11 +1,15 @@
 v1 draft
 # Objects
 
-### User
+###AuthUser
+*userId (long)
+*userInfo (AmigoUser)
+*googleRef (some unique id from google auth)
+
+### AmigoUser
 * userId (long)
 * name (String)
 * email (String)
-* googleRef (some unique id from google auth)
 
 ### Med
 * medId (long)
@@ -17,15 +21,18 @@ v1 draft
 * schedId (long)
 * med (Med)
 * doseAmount (int)
-* doseType (String)
+* doseUnit (String)
 * timeInterval (long)
+* firstTaken (Date)
 * lastTaken (Date)
 * totalAmount (int)
+* doseInstructions (String)
 
 ### DoseEvent
-* eventId (long)
-* schedule (Schedule)
+* user (User)
+* Meds (List<Med>)
 * timeTaken (Date)
+* eventType (String)
 
 ### DrugInteraction
 * sourceMed (Med)
