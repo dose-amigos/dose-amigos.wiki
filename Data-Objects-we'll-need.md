@@ -2,9 +2,9 @@ v1 draft
 # Objects
 
 ###AuthUser
-*userId (long)
-*userInfo (AmigoUser)
-*googleRef (some unique id from google auth)
+* userId (long)
+* userInfo (AmigoUser)
+* googleRef (some unique id from google auth)
 
 ### AmigoUser
 * userId (long)
