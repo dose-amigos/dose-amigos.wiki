@@ -14,7 +14,7 @@ v1 draft
 ## AmigoShareRequest
 * shareId (long)
 * sharedAmigo (AmigoUser)
-* targetUser (AuthUser)
+* targetUserEmail (String)
 * acknowledged (boolean)
 
 ### Med
