@@ -1,5 +1,41 @@
-v1 draft
+# Outstanding Questions / Comments
+
+### UserStatus
+I think we need a UserStatus object (or similar).
+
+#### Structure:
+
+        UserStatus {
+            AmigoUser
+            timeLastDoseTaken,
+            timeNextDoseDue
+        }
+
+#### Usage:
+
+* At the top of News Feed page, show the time the current user last took meds, time next dose due.
+* Amigo list view, show each amigo, and if they are current or missing doses.
+* Amigo feed view (I'm thinking clicking an amigo shows a user-specific News Feed view) - show their last/next dose times.
+* Echo: "Ask DoseAmigos, how is Steve doing?" -> "Steve last took medicine yesterday. Steve's next dose was due 1 hour ago."
+
+### User-specific Feed
+I think we need a way to get DoseEvents for a specific user.
+
+#### API
+
+Something like `/dose-events?userId=12345` to filter events by userId.
+
+#### Usage:
+For mobile, clicking a user can show a News Feed for just their status and history.
+For Echo, ask about user's activity? Not sure if too much talking here...
+
+### Hyphenate compound words in URLs.
+
+Because spelling errors are annoying in editor. (e.g. dose-events not doseevents)
+
 # Objects
+
+v1 draft
 
 ###AuthUser
 * authUserId (long)
