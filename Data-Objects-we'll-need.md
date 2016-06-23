@@ -2,7 +2,11 @@
 * Updated AmigoUser to have last/next scheduled doses.
 * Updated api to include "/dose-events" which grabs all dose-events the auth user logged in can see
 * Changed "/amigo-users/{id}/dose-events" to get events for that particular user.
-* Added hyphens everywhere for readability :)
+* Changed the Schedule Object significantly
+  * Moved a bunch of properties from Schedule into Med: doseType, doseAmount, totalAmount, lastDoseTaken, nextScheduledDose
+  * Created ScheduleDay object to hold information about day of week, hour, minute for weekly schedule.
+  * Added List\<ScheduleDay\> to Schedule for weekly schedule for a med.
+* Added hyphens to all urls for readability :)
 
 # Comments/Concerns
 #### Usage:
@@ -43,14 +47,15 @@ v1.1 draft
 * totalAmount (int)
 * doseInstructions (String)
 * firstTaken (Date)
-* lastTaken (Date)
+* lastDoseTaken (Date)
+* nextScheduledDose (Date)
 * active (boolean)
 
 ### Schedule
 * scheduleId (long)
 * med (Med)
 * weeklySchedule (List<ScheduleDay>)
-* nextScheduledTime (Date)
+
 
 ###ScheduleDay
 * scheduleId (long)
