@@ -1,51 +1,30 @@
-# Outstanding Questions / Comments
+# Latest Changes
+* Updated AmigoUser to have last/next scheduled doses.
+* Updated api to include "/dose-events" which grabs all dose-events the auth user logged in can see
+* Changed "/amigo-users/{id}/dose-events" to get events for that particular user.
+* Added hyphens everywhere for readability :)
 
-### UserStatus
-I think we need a UserStatus object (or similar).
-
-#### Structure:
-
-        UserStatus {
-            AmigoUser
-            timeLastDoseTaken,
-            timeNextDoseDue
-        }
-
-#### Usage:
-
-* At the top of News Feed page, show the time the current user last took meds, time next dose due.
-* Amigo list view, show each amigo, and if they are current or missing doses.
-* Amigo feed view (I'm thinking clicking an amigo shows a user-specific News Feed view) - show their last/next dose times.
-* Echo: "Ask DoseAmigos, how is Steve doing?" -> "Steve last took medicine yesterday. Steve's next dose was due 1 hour ago."
-
-### User-specific Feed
-I think we need a way to get DoseEvents for a specific user.
-
-#### API
-
-Something like `/dose-events?userId=12345` to filter events by userId.
-
+# Comments/Concerns
 #### Usage:
 For mobile, clicking a user can show a News Feed for just their status and history.
+* Handled via the "/amigo-users/{id}/dose-events" call.
 For Echo, ask about user's activity? Not sure if too much talking here...
-
-### Hyphenate compound words in URLs.
-
-Because spelling errors are annoying in editor. (e.g. dose-events not doseevents)
+* (Bobby talking) I think I'll create a separate wiki page for Echo intent discussions.
 
 # Objects
-
-v1 draft
+v1.1 draft
 
 ###AuthUser
 * authUserId (long)
 * userInfo (AmigoUser)
 * email (String)
-* googleRef (some unique id from google auth)
+* googleId (long, comes from google)
 
 ### AmigoUser
 * amigoUserId (long)
 * name (String)
+* lastTimeDoseTaken (Date)
+* nextTimeDoseScheduled (Date)
 
 ## AmigoShareRequest
 * shareId (long)
@@ -58,17 +37,25 @@ v1 draft
 * User (User)
 * rxcui (long)
 * name (String)
-
-### Schedule
-* schedId (long)
-* med (Med)
 * doseAmount (int)
 * doseUnit (String)
-* timeInterval (long)
-* firstTaken (Date)
-* lastTaken (Date)
 * totalAmount (int)
 * doseInstructions (String)
+* firstTaken (Date)
+* lastTaken (Date)
+* active (boolean)
+
+### Schedule
+* scheduleId (long)
+* med (Med)
+* weeklySchedule (List<ScheduleDay>)
+* nextScheduledTime (Date)
+
+###ScheduleDay
+* scheduleId (long)
+* dayOfWeek (String)
+* hour (int)
+* minute (int)
 
 ### DoseEvent
 * user (User)
@@ -85,7 +72,10 @@ v1 draft
 
 # Rest API
 
-* /amigousers
+* /dose-events
+  * GET gets all dose-events by all amigos this auth user has access to.
+
+* /amigo-users
   * GET "/{id}" get user with given id
   * POST add new user to the system.
   * PUT "/{id}" updates user information (should we allow this?)
@@ -94,7 +84,7 @@ v1 draft
   * POST "/{id}/amigos/{amigoId}" adds an amigo to the user
   * DELETE "/{id}/amigos/{amigoId}" removes an amigo from the user
   * GET "/{id}/meds" gets meds for the user
-  * GET "/{id}/feed" gets a list of cards to display to the user
+  * GET "/{id}/dose-events" gets a list of dose-events done by given amigo.
   * GET "/{id}/schedules" gets a list of schedules for the user.
 
 * /meds
@@ -107,12 +97,12 @@ v1 draft
   * GET "/{id}" gets a schedule with the given id
   * PUT "/{id}" updates a schedule (dose amount, dose type, time interval, or active).
 
-* /authusers
+* /auth-users
   * GET "/{id}" gets an auth user 
   * GET "/{id}/sharerequests" gets a list of AmigoSharedRequests targeting the current user.
   * GET "/{id}/amigousers" gets all amigo users associated with this account.
-  * POST "/{id}/amigouser" creates an amigo user under this auth user.
+  * POST "/{id}/amigousers" creates an amigo user under this auth user.
 
-* /sharerequests
+* /share-requests
   * GET "/{id}" get a shared request
   * POST "/{id}" updates a shared request, if acknowledged, amigo relationship is added to feed.
