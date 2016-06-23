@@ -8,6 +8,7 @@
 #### Usage:
 For mobile, clicking a user can show a News Feed for just their status and history.
 * Handled via the "/amigo-users/{id}/dose-events" call.
+
 For Echo, ask about user's activity? Not sure if too much talking here...
 * (Bobby talking) I think I'll create a separate wiki page for Echo intent discussions.
 
