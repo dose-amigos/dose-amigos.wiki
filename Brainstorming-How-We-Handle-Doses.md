@@ -7,7 +7,7 @@ My current thought is we have a "DoseSeries" object that contains a linked-list 
 
 ## DoseEvent
 * Time/Date
-* Doses (Arrya)
+* Doses (Array)
 
 ## Dose
 * MedId/Name
