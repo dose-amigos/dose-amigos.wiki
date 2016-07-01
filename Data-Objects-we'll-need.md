@@ -1,4 +1,12 @@
 # Latest Changes
+
+### July 1, 2016
+* Adding new FeedEvent object
+* Updating DoseEvent to be specific case
+* Adding new DoseSeries Event
+* Removing ScheduleDay in favor of DoseSeries
+
+### June 22, 2016
 * Updated AmigoUser to have last/next scheduled doses.
 * Updated api to include "/dose-events" which grabs all dose-events the auth user logged in can see
 * Changed "/amigo-users/{id}/dose-events" to get events for that particular user.
@@ -51,23 +59,34 @@ v1.1 draft
 * nextScheduledDose (Date)
 * active (boolean)
 
-### Schedule
-* scheduleId (long)
-* med (Med)
-* weeklySchedule (List<ScheduleDay>)
-
-
-###ScheduleDay
-* scheduleId (long)
-* dayOfWeek (String)
-* hour (int)
-* minute (int)
+### DoseSeries
+* seriesId (long)
+* Med (med)
+* daysOfWeek (List\<Integer\>)
+* timesOfDay (List\<Date\>) (Note that this is based off of the first day meds were taken)
 
 ### DoseEvent
+These will be generated weekly with null actions/actionDateTime once a week based off the series for a given med if the med is still active.
+
+As a note, we don't update an event with an action of MISSED event until a cronjob that runs every 15 minutes detects no action on an event that was scheduled for beyond 15 minutes of the scheduledDateTime.
+
+* doseEventId (long)
+* med (Med)
+* scheduledDateTime (Date)
+* actionDateTime (Date)
+* action (Enum: TAKEN, SKIPPED, MISSED)
+
+### FeedEvent
+As a note, we generate these on either doseEvents being updated in mass if a user took all medication scheduled at the time, or during the cronjob that detects missed events for DoseEvents.
+
+When retrieved from the DB, we group them together by action/actionDateTime for ease of use for the client.
+For example, if a user took 4 medications at 8PM on Monday, we store 4 feedEvents in the db per med, but pass in 1 event for all 4 since they have the same action around the same time.
+
+* feedEventId (long)
 * user (User)
-* Meds (List<Med>)
-* timeTaken (Date)
-* eventType (String)
+* Meds (List\<Med\>)
+* actionDateTime (Date)
+* action (String)
 
 ### DrugInteraction
 * sourceMed (Med)
