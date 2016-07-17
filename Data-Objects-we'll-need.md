@@ -3,6 +3,10 @@
 ### July 17, 2016
 * Adds GET /feed-events to REST API section.
 * Refines "/share-requests" API.
+* Adding a "NewMedForm" object for posting
+* Updating POST on med.
+* Cleaning up other urls that don't make sense anymore.
+* Adding Body types to all POST/PUT commands.
 
 ### July 1, 2016
 * Adding new FeedEvent object
@@ -69,6 +73,10 @@ v1.1 draft
 * daysOfWeek (List\<Integer\>)
 * timesOfDay (List\<Date\>) (Note that this is based off of the first day meds were taken)
 
+### NewMedForm
+* med (Med)
+* doseSeries (DoseSeries)
+
 ### DoseEvent
 These will be generated weekly with null actions/actionDateTime once a week based off the series for a given med if the med is still active.
 
@@ -106,14 +114,13 @@ For example, if a user took 4 medications at 8PM on Monday, we store 4 feedEvent
 
 * /dose-events
   * GET gets all dose-events by all amigos this auth user has access to.
+  * PUT (Body=DoseEvent) "/{id}" updates a dose event with new action/actionTime, ignores other fields as they cannot change once set.
 
 * /amigo-users
   * GET "/{id}" get user with given id
-  * POST add new user to the system.
-  * PUT "/{id}" updates user information (should we allow this?)
-  * DELETE "/{id}" deletes a user from the system (should we allow this?)
+  * PUT (Body=AmigoUser) "/{id}" updates user information
+  * DELETE "/{id}" deletes a user from the system
   * GET "/{id}/amigos" gets amigos for the user
-  * POST "/{id}/amigos/{amigoId}" adds an amigo to the user
   * DELETE "/{id}/amigos/{amigoId}" removes an amigo from the user
   * GET "/{id}/meds" gets meds for the user
   * GET "/{id}/dose-events" gets a list of dose-events done by given amigo.
@@ -121,21 +128,21 @@ For example, if a user took 4 medications at 8PM on Monday, we store 4 feedEvent
 
 * /meds
   * GET "/{id}" get a med with given id
-  * GET gets meds with query param "query" to search meds with given name
-  * POST add a medication for the current user logged in.  Also adds a schedule to the DB
+  * GET gets meds for amigo associated with AuthUser. With query param "query" to search meds with given name.
+  * POST (Body=NewMedForm) add a medication and Dose Series for that medication for the current user logged in.
   * GET "/{id}/schedule" gets schedule for given med
 
-* /schedules
+* /dose-series
   * GET "/{id}" gets a schedule with the given id
-  * PUT "/{id}" updates a schedule (dose amount, dose type, time interval, or active).
+  * PUT (Body=DoseSeries) "/{id}" updates a schedule (dose amount, dose type, time interval, or active).
 
 * /auth-users
   * GET "/{id}" gets an auth user 
   * GET "/{id}/sharerequests" gets a list of AmigoSharedRequests targeting the current user.
   * GET "/{id}/amigousers" gets all amigo users associated with this account.
-  * POST "/{id}/amigousers" creates an amigo user under this auth user.
+  * POST (Body=AmigoUser) "/{id}/amigousers" creates an amigo user under this auth user.
 
 * /share-requests
   * GET get all shared requests for the current user to accept or reject.
   * PUT "/{id}" updates a shared request, if acknowledged, amigo relationship is added to feed.
-  * POST create a shared request. Body will contain targetUserEmail property (rest of body ignored?).
+  * POST (Body=ShareRequest) create a shared request. We only need the targetUserEmail property, the others will be ignored and instead populated on the server based on who did the call.
