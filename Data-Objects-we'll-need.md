@@ -137,5 +137,5 @@ For example, if a user took 4 medications at 8PM on Monday, we store 4 feedEvent
 
 * /share-requests
   * GET get all shared requests for the current user to accept or reject.
-  * POST "/{id}" updates a shared request, if acknowledged, amigo relationship is added to feed.
+  * PUT "/{id}" updates a shared request, if acknowledged, amigo relationship is added to feed.
   * POST create a shared request. Body will contain targetUserEmail property (rest of body ignored?).
