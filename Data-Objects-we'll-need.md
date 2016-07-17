@@ -2,6 +2,7 @@
 
 ### July 17, 2016
 * Adds GET /feed-events to REST API section.
+* Refines "/share-requests" API.
 
 ### July 1, 2016
 * Adding new FeedEvent object
@@ -135,5 +136,6 @@ For example, if a user took 4 medications at 8PM on Monday, we store 4 feedEvent
   * POST "/{id}/amigousers" creates an amigo user under this auth user.
 
 * /share-requests
-  * GET "/{id}" get a shared request
+  * GET get all shared requests for the current user to accept or reject.
   * POST "/{id}" updates a shared request, if acknowledged, amigo relationship is added to feed.
+  * POST create a shared request. Body will contain targetUserEmail property (rest of body ignored?).
