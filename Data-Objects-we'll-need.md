@@ -3,8 +3,8 @@
 ### July 17, 2016
 * Adds GET /feed-events to REST API section.
 * Refines "/share-requests" API.
-* Adding a "NewMedForm" object for posting
-* Updating POST on med.
+* Removed POST on med.
+* Added POST on DoseSeries, which also adds a med.
 * Cleaning up other urls that don't make sense anymore.
 * Adding Body types to all POST/PUT commands.
 
@@ -47,7 +47,7 @@ v1.1 draft
 * lastTimeDoseTaken (Date)
 * nextTimeDoseScheduled (Date)
 
-## AmigoShareRequest
+### AmigoShareRequest
 * shareId (long)
 * sharedAmigo (AmigoUser)
 * targetUserEmail (String)
@@ -72,10 +72,6 @@ v1.1 draft
 * Med (med)
 * daysOfWeek (List\<Integer\>)
 * timesOfDay (List\<Date\>) (Note that this is based off of the first day meds were taken)
-
-### NewMedForm
-* med (Med)
-* doseSeries (DoseSeries)
 
 ### DoseEvent
 These will be generated weekly with null actions/actionDateTime once a week based off the series for a given med if the med is still active.
@@ -129,11 +125,11 @@ For example, if a user took 4 medications at 8PM on Monday, we store 4 feedEvent
 * /meds
   * GET "/{id}" get a med with given id
   * GET gets meds for amigo associated with AuthUser. With query param "query" to search meds with given name.
-  * POST (Body=NewMedForm) add a medication and Dose Series for that medication for the current user logged in.
   * GET "/{id}/schedule" gets schedule for given med
 
 * /dose-series
   * GET "/{id}" gets a schedule with the given id
+  * POST (Body=DoseSeries) saves a new dose series and new med associated with it.  
   * PUT (Body=DoseSeries) "/{id}" updates a schedule (dose amount, dose type, time interval, or active).
 
 * /auth-users
@@ -145,4 +141,4 @@ For example, if a user took 4 medications at 8PM on Monday, we store 4 feedEvent
 * /share-requests
   * GET get all shared requests for the current user to accept or reject.
   * PUT "/{id}" updates a shared request, if acknowledged, amigo relationship is added to feed.
-  * POST (Body=ShareRequest) create a shared request. We only need the targetUserEmail property, the others will be ignored and instead populated on the server based on who did the call.
+  * POST (Body=ShareRequest) create a shared request. If no amigo user is passed in, we assume you're sharing your own amigo.  
