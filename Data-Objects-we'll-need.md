@@ -97,6 +97,9 @@ For example, if a user took 4 medications at 8PM on Monday, we store 4 feedEvent
 
 # Rest API
 
+* /feed-events
+  * GET gets all recent feed-events for all amigos to list in the News Feed for the current user.
+
 * /dose-events
   * GET gets all dose-events by all amigos this auth user has access to.
 
