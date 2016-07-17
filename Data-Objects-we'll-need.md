@@ -1,5 +1,8 @@
 # Latest Changes
 
+### July 17, 2016
+* Adds GET /feed-events to REST API section.
+
 ### July 1, 2016
 * Adding new FeedEvent object
 * Updating DoseEvent to be specific case
