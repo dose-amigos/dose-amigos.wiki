@@ -1,5 +1,10 @@
 # Latest Changes
 
+### July 18, 2016
+* Removing /auth-users endpoint, not needed.
+* Adding post for new amigos for an auth user.
+* Updating query params for dose-events.
+
 ### July 17, 2016
 * Adds GET /feed-events to REST API section.
 * Refines "/share-requests" API.
@@ -114,17 +119,19 @@ For example, if a user took 4 medications at 8PM on Monday, we store 4 feedEvent
 
 * /amigo-users
   * GET "/{id}" get user with given id
+  * GET "/current" gets the current user associated with the auth user.
+  * POST (Body=AmigoUser) adds a new amigo user under the current auth user.
   * PUT (Body=AmigoUser) "/{id}" updates user information
   * DELETE "/{id}" deletes a user from the system
-  * GET "/{id}/amigos" gets amigos for the user
-  * DELETE "/{id}/amigos/{amigoId}" removes an amigo from the user
   * GET "/{id}/meds" gets meds for the user
   * GET "/{id}/dose-events" gets a list of dose-events done by given amigo.
-  * GET "/{id}/schedules" gets a list of schedules for the user.
+    * query params: "startAt"=time to start at, "dir"= 'next' to forward in time or 'prev' to go back in time
+  * GET "/{id}/dose-series" gets a list of dose series for the user.
 
 * /meds
   * GET "/{id}" get a med with given id
-  * GET gets meds for amigo associated with AuthUser. With query param "query" to search meds with given name.
+  * GET gets meds for amigo associated with AuthUser.
+    *  query params: "query"= to search meds with given name.
   * GET "/{id}/schedule" gets schedule for given med
 
 * /dose-series
@@ -132,13 +139,7 @@ For example, if a user took 4 medications at 8PM on Monday, we store 4 feedEvent
   * POST (Body=DoseSeries) saves a new dose series and new med associated with it.  
   * PUT (Body=DoseSeries) "/{id}" updates a schedule (dose amount, dose type, time interval, or active).
 
-* /auth-users
-  * GET "/{id}" gets an auth user 
-  * GET "/{id}/sharerequests" gets a list of AmigoSharedRequests targeting the current user.
-  * GET "/{id}/amigousers" gets all amigo users associated with this account.
-  * POST (Body=AmigoUser) "/{id}/amigousers" creates an amigo user under this auth user.
-
 * /share-requests
   * GET get all shared requests for the current user to accept or reject.
-  * PUT "/{id}" updates a shared request, if acknowledged, amigo relationship is added to feed.
+  * PUT "/{id}" (Body=ShareRequest) updates a shared request, if acknowledged, amigo relationship is added to feed.
   * POST (Body=ShareRequest) create a shared request. If no amigo user is passed in, we assume you're sharing your own amigo.  
