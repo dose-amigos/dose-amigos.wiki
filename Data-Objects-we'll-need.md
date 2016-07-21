@@ -1,5 +1,8 @@
 # Latest Changes
 
+### July 21, 2016
+* Updating PUT for DoseEvents to not include Id, take in list in body.
+
 ### July 18, 2016
 * Removing /auth-users endpoint, not needed.
 * Adding post for new amigos for an auth user.
@@ -115,7 +118,7 @@ For example, if a user took 4 medications at 8PM on Monday, we store 4 feedEvent
 
 * /dose-events
   * GET gets all dose-events by all amigos this auth user has access to.
-  * PUT (Body=DoseEvent) "/{id}" updates a dose event with new action/actionTime, ignores other fields as they cannot change once set.
+  * PUT (Body=List\<DoseEvent\>) updates a dose event with new action/actionTime, ignores other fields as they cannot change once set.
 
 * /amigo-users
   * GET "/{id}" get user with given id
